@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погода — прогноз и карта</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="visually-hidden">Погода</h1>
+    <section class="controls" aria-label="Добавление виджета">
+      <form id="coords-form" novalidate>
+        <div class="coordinate-row"><label for="latitude">Широта</label><input id="latitude" inputmode="decimal" autocomplete="off"></div>
+        <div class="coordinate-row"><label for="longitude">Долгота</label><input id="longitude" inputmode="decimal" autocomplete="off"></div>
+        <button type="submit" class="primary">Показать погоду</button>
+      </form>
+      <details class="city-search"><summary>Поиск по названию города</summary>
+        <form id="city-form" novalidate><label class="visually-hidden" for="city">Название города</label><div class="fields"><input id="city" placeholder="Например, Екатеринбург" maxlength="100"><button type="submit">Найти</button></div></form>
+      </details>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div id="matches" class="matches" hidden></div>
+    </section>
+    <section aria-label="Погода в выбранных местах">
+      <div id="widgets" class="widgets"></div>
+      <p id="count" class="visually-hidden" aria-live="polite">0 мест</p>
+      <p id="empty" hidden></p>
+    </section>
+    <footer>Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Геоданные: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · Карты: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+  </main>
+  <template id="widget-template">
+    <article class="widget">
+      <div class="weather-main"><div class="card-head"><div><h3 data-field="name"></h3><span data-field="coordinates" class="small"></span></div><button class="remove" type="button" aria-label="Удалить виджет">×</button></div><div class="weather-hero"><div><p class="temperature" data-field="temperature"></p><p data-field="description" class="description"></p></div><img class="weather-image" data-field="image" alt=""></div><p class="small" data-field="time"></p></div>
+      <div class="metrics"><div><span>Ощущается</span><strong data-field="feels"></strong></div><div><span>Влажность</span><strong data-field="humidity"></strong></div><div><span>Ветер</span><strong data-field="wind"></strong></div><div><span>Давление</span><strong data-field="pressure"></strong></div></div>
+      <div class="forecast" data-field="forecast"></div>
+      <div class="map-box"><iframe title="Местоположение на карте" loading="lazy" referrerpolicy="no-referrer"></iframe><a class="map-link" target="_blank" rel="noopener">Открыть карту ↗</a></div>
+      <div class="card-bottom"><button type="button" class="refresh">Обновить погоду</button><span data-field="updated" class="small" aria-live="polite"></span></div>
+    </article>
+  </template>
+</body>
+</html>
